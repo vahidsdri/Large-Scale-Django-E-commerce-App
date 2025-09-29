@@ -33,7 +33,7 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     'apps.common',
     'apps.users',
-    'apps.products',
+    'apps.products.apps.ProductsConfig',
     'apps.orders',
     'tailwind',
     'apps.theme',
