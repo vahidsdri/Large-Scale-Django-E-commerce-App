@@ -20,6 +20,7 @@ from django.conf import settings
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', include('apps.users.urls')),
 ]
 if settings.DEBUG:
     # Include django_browser_reload URLs only in DEBUG mode
