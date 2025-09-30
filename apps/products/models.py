@@ -2,7 +2,7 @@ from django.db import models
 from django.urls import reverse
 # Create your models here.
 
-class category(models.Model):
+class Category(models.Model):
     name = models.CharField(max_length=200, unique=True)
     slug = models.SlugField(max_length=200, unique=True)
 
@@ -29,22 +29,24 @@ class category(models.Model):
         return reverse('products:category_detail', kwargs={'slug': self.slug})
     
 class Product(models.Model):
-    category = models.ForeignKey(category, related_name='products', on_delete=models.CASCADE)
+    category = models.ForeignKey(Category, related_name='products', on_delete=models.CASCADE)
     name = models.CharField(max_length=255)
     slug = models.SlugField(max_length=255, unique=True)
     description = models.TextField(blank=True)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
     class Meta:
         ordering = ['-created_at']
     def __str__(self):
         return self.name
+    
     def get_absolute_url(self):
         return reverse('products:product_detail', kwargs={'slug': self.slug})
     
 class ProductVariant(models.Model):
-    Product = models.ForeignKey(
+    product = models.ForeignKey(
         Product,
         related_name='variants',
         on_delete=models.CASCADE

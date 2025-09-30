@@ -31,10 +31,10 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'apps.common',
-    'apps.users',
+    'apps.common.apps.CommonConfig',
+    'apps.users.apps.UsersConfig',
     'apps.products.apps.ProductsConfig',
-    'apps.orders',
+    'apps.orders.apps.OrdersConfig',
     'tailwind',
     'apps.theme',
     'django.contrib.admin',
