@@ -4,7 +4,7 @@ from django.conf import settings
 # Create your models here.
 
 class Order(models.Model):
-    user = models.ForeignKey('settings.AUTH_USER_MODEL', on_delete=models.SET_NULL, null=True, blank=True, related_name='orders')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='orders')
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
     email = models.EmailField()
