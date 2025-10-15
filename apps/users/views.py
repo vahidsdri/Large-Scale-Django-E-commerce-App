@@ -3,6 +3,7 @@ from django.contrib import messages
 from .forms import UserRegisterForm
 from django.views.generic import DetailView
 from .models import CustomUser
+from django.contrib.auth.decorators import login_required
 # Create your views here.
 
 
@@ -22,8 +23,16 @@ def register(request):
         form = UserRegisterForm()
     return render(request, 'users/register.html', {'form': form})
 
+
 class ProfileView(DetailView):
     model = CustomUser
     template_name = "profile.html"
     context_object_name = "user_profile"
- 
+
+
+@login_required
+def profile_dashboard(request):
+    context = {
+        'user_profile': request.user,
+    }
+    return render(request, 'users/profile_dashboard.html', context)

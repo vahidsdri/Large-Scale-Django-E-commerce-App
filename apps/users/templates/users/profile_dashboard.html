@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>
+  {% if user_profile.email %}
+    {{ user_profile.email }}'s Profile
+  {% else %}
+    No email found.
+  {% endif %}
+</h2>
+{% endblock %}
