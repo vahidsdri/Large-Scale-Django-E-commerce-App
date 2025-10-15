@@ -1,11 +1,76 @@
 {% extends "base.html" %}
 
+{% block title %}User Profile{% endblock %}
+
 {% block content %}
-<h2>
-  {% if user_profile.email %}
-    {{ user_profile.email }}'s Profile
-  {% else %}
-    No email found.
-  {% endif %}
-</h2>
+<div class="max-w-4xl mx-auto">
+    
+    <div class="mb-8">
+        <h1 class="text-4xl font-bold text-gray-800">My Profile</h1>
+        <p class="text-gray-500 mt-1">Welcome back, {{ user_profile.get_full_name|default:user_profile.email }}!</p>
+    </div>
+
+    <!-- Main Profile Card -->
+    <div class="card lg:card-side bg-base-100 shadow-xl">
+        
+        <!-- Avatar and Name Section -->
+        <div class="flex flex-col items-center p-8 border-b lg:border-b-0 lg:border-r border-base-300 lg:w-1/3">
+            <div class="avatar online mb-4">
+                <div class="w-32 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+                    {% if user_profile.profile.avatar %}
+                        <img src="{{ user_profile.profile.avatar.url }}" alt="{{ user_profile.email }}'s avatar" />
+                    {% else %}
+                        <!-- Placeholder if no avatar -->
+                        <div class="bg-neutral-focus text-neutral-content rounded-full w-32 flex items-center justify-center">
+                            <span class="text-5xl">{{ user_profile.email|first|upper }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <h2 class="text-2xl font-bold mt-2">{{ user_profile.get_full_name|default:user_profile.email }}</h2>
+            <p class="text-base-content/70">@{{ user_profile.email }}</p>
+            <span class="badge badge-success mt-2">Active Member</span>
+        </div>
+
+        <!-- User Details Section -->
+        <div class="card-body lg:w-2/3">
+            <h2 class="card-title text-2xl mb-4 border-b pb-2">Account Details</h2>
+            
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row">
+                    <div class="font-semibold text-gray-500 w-full sm:w-1/3">Full Name</div>
+                    <div class="text-gray-800 w-full sm:w-2/3">{{ user_profile.get_full_name|default:"Not Provided" }}</div>
+                </div>
+
+                <div class="divider my-0"></div>
+                
+                <div class="flex flex-col sm:flex-row">
+                    <div class="font-semibold text-gray-500 w-full sm:w-1/3">Email Address</div>
+                    <div class="text-gray-800 w-full sm:w-2/3">{{ user_profile.email }}</div>
+                </div>
+
+                <div class="divider my-0"></div>
+
+                <div class="flex flex-col sm:flex-row">
+                    <div class="font-semibold text-gray-500 w-full sm:w-1/3">Phone Number</div>
+                    <div class="text-gray-800 w-full sm:w-2/3">{{ user_profile.profile.phone_number|default:"Not Provided" }}</div>
+                </div>
+
+                <div class="divider my-0"></div>
+                
+                <div class="flex flex-col sm:flex-row">
+                    <div class="font-semibold text-gray-500 w-full sm:w-1/3">Date Joined</div>
+                    <div class="text-gray-800 w-full sm:w-2/3">{{ user_profile.date_joined|date:"F j, Y" }}</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="card-actions justify-end mt-8">
+                <a href="#" class="btn btn-outline">Change Password</a>
+                <a href="#" class="btn btn-primary">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+
+</div>
 {% endblock %}
