@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} - Products{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Header and Breadcrumbs -->
+    <div class="mb-8">
+        <div class="text-sm breadcrumbs">
+            <ul>
+                <li><a href="/">Home</a></li>
+                {% if category.parent %}
+                <li><a href="{{ category.parent.get_absolute_url }}">{{ category.parent.name }}</a></li>
+                {% endif %}
+                <li>{{ category.name }}</li>
+            </ul>
+        </div>
+        <h1 class="text-4xl font-bold tracking-tight text-gray-900 mt-2">{{ category.name }}</h1>
+        <p class="mt-4 text-base text-gray-500">
+            Browse our collection of high-quality products in the {{ category.name }} category.
+        </p>
+    </div>
+
+    <div class="lg:grid lg:grid-cols-4 lg:gap-x-8">
+        <!-- Filters Sidebar (Placeholder) -->
+        <aside class="hidden lg:block">
+            <h2 class="sr-only">Filters</h2>
+            <div class="sticky top-8">
+                <h3 class="text-lg font-semibold mb-4">Filters</h3>
+                
+                <!-- Sub-Category Filter -->
+                {% if category.children.all %}
+                <div class="mb-6">
+                    <h4 class="font-medium mb-2">Sub-categories</h4>
+                    <ul class="space-y-2">
+                        {% for child in category.children.all %}
+                        <li>
+                            <a href="{{ child.get_absolute_url }}" class="text-primary hover:underline">
+                                {{ child.name }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <!-- Price Range Filter (Example) -->
+                <div class="mb-6">
+                    <h4 class="font-medium mb-2">Price Range</h4>
+                    <div class="form-control">
+                        <input type="range" min="0" max="1000" value="400" class="range range-primary" />
+                        <div class="w-full flex justify-between text-xs px-2 mt-1">
+                            <span>$0</span>
+                            <span>$1000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color Filter (Example) -->
+                <div class="mb-6">
+                    <h4 class="font-medium mb-2">Color</h4>
+                    <div class="space-y-2">
+                        <div class="form-control">
+                            <label class="label cursor-pointer justify-start gap-2">
+                                <input type="checkbox" class="checkbox checkbox-primary" />
+                                <span class="label-text">Black</span>
+                            </label>
+                        </div>
+                        <div class="form-control">
+                            <label class="label cursor-pointer justify-start gap-2">
+                                <input type="checkbox" class="checkbox checkbox-primary" />
+                                <span class="label-text">White</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <main class="lg:col-span-3">
+            <div class="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
+                
+                {% for product in products %}
+                <div class="card card-compact w-full bg-base-100 shadow-xl transition-transform duration-300 hover:scale-105">
+                    <figure class="h-60 bg-gray-100">
+                        <!-- Use with tag to avoid multiple DB hits if not using prefetch_related -->
+                        {% with featured_image=product.images.first %}
+                            <a href="{{ product.get_absolute_url }}">
+                                {% if featured_image %}
+                                    <img src="{{ featured_image.image.url }}" alt="{{ featured_image.alt_text|default:product.name }}" class="h-full w-full object-cover object-center" />
+                                {% else %}
+                                    <!-- Placeholder image -->
+                                    <img src="https://placehold.co/400x400/F0F0F0/CCC?text=No+Image" alt="{{ product.name }}" class="h-full w-full object-cover object-center" />
+                                {% endif %}
+                            </a>
+                        {% endwith %}
+                    </figure>
+                    <div class="card-body">
+                        <h2 class="card-title text-base">
+                            <a href="{{ product.get_absolute_url }}" class="hover:underline">
+                                {{ product.name }}
+                            </a>
+                        </h2>
+                        
+                        <!-- Price and Variant Info -->
+                        {% with first_variant=product.variants.first %}
+                            {% if first_variant %}
+                                <div class="flex items-center justify-between mt-2">
+                                    <p class="text-lg font-semibold text-primary">${{ first_variant.price }}</p>
+                                    {% if product.variants.all.count > 1 %}
+                                        <div class="badge badge-outline badge-sm">Multiple Options</div>
+                                    {% endif %}
+                                </div>
+                            {% else %}
+                                <p class="mt-2 text-gray-500">Price not available</p>
+                            {% endif %}
+                        {% endwith %}
+
+                        <!-- Card Actions -->
+                        <div class="card-actions justify-end mt-4">
+                            <a href="{{ product.get_absolute_url }}" class="btn btn-primary btn-sm w-full">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-span-1 sm:col-span-2 lg:col-span-3 text-center py-16">
+                    <h3 class="text-xl font-semibold text-gray-700">No Products Found</h3>
+                    <p class="text-gray-500 mt-2">There are currently no products available in the {{ category.name }} category.</p>
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- Pagination (Placeholder) -->
+            <div class="join mt-12 flex justify-center">
+                <button class="join-item btn">«</button>
+                <button class="join-item btn btn-active">1</button>
+                <button class="join-item btn">2</button>
+                <button class="join-item btn">3</button>
+                <button class="join-item btn">»</button>
+            </div>
+
+        </main>
+    </div>
+</div>
+{% endblock %}
